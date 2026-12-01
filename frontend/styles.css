@@ -1,0 +1,124 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eeeeee;
+    color: #222222;
+    margin: 0;
+}
+
+main {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+header {
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+h2 {
+    font-size: 22px;
+    margin-top: 10px;
+}
+
+.titulo-pequeno {
+    color: #254d92;
+    font-size: 13px;
+}
+
+.card {
+    background-color: white;
+    border: 1px solid #aaaaaa;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.campos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.campos > div {
+    width: 100%;
+    max-width: 400px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #999999;
+    font-size: 14px;
+}
+
+.botoes {
+    margin-top: 20px;
+}
+
+button {
+    padding: 9px 12px;
+    margin: 0 5px 8px 0;
+    background-color: #dddddd;
+    border: 1px solid #999999;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #cccccc;
+}
+
+.principal {
+    background-color: #284f92;
+    color: white;
+}
+
+.principal:hover {
+    background-color: #1c396b;
+}
+
+.excluir {
+    color: #a00000;
+}
+
+#mensagem {
+    font-weight: bold;
+}
+
+.ajuda,
+#vazio {
+    font-size: 14px;
+}
+
+.tabela {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th,
+td {
+    border: 1px solid #aaaaaa;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #dddddd;
+}

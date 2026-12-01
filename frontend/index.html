@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de estoque</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main>
+        <header>
+            <p class="titulo-pequeno">PAINEL DE MOVIMENTAÇÕES DO KAUE</p>
+            <p>Esse sistema serve pra cadastrar e acompanhar movimentações</p>
+        </header>
+
+        <section class="card">
+            <p class="titulo-pequeno">DADOS DA MOVIMENTAÇÃO</p>
+            <h2>Gerenciar movimentação</h2>
+
+            <div class="campos">
+                <div>
+                    <label for="id">ID</label>
+                    <input type="number" id="id" min="1" placeholder="Ex.: 1">
+                </div>
+
+                <div>
+                    <label for="produto">Produto</label>
+                    <input type="text" id="produto" placeholder="Nome do produto">
+                </div>
+
+                <div>
+                    <label for="tipo">Tipo de movimentação</label>
+                    <select id="tipo">
+                        <option value="E">Entrada</option>
+                        <option value="S">Saída</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="quantidade">Quantidade</label>
+                    <input type="number" id="quantidade" min="0.01"
+                           step="any" placeholder="Ex.: 10">
+                </div>
+
+                <div>
+                    <label for="responsavel">Responsável</label>
+                    <input type="text" id="responsavel" placeholder="Nome do responsável">
+                </div>
+            </div>
+
+            <div class="botoes">
+                <button class="principal" onclick="cadastrar()">Cadastrar movimentação</button>
+                <button onclick="listar()">Buscar todas as movimentações</button>
+                <button onclick="buscar()">Buscar movimentação por ID</button>
+                <button onclick="alterar()">Alterar movimentação</button>
+                <button class="excluir" onclick="excluir()">Deletar movimentação</button>
+                <button onclick="limpar()">Limpar campos</button>
+            </div>
+
+            <p id="mensagem" role="status"></p>
+        </section>
+
+        <section class="card">
+            <p class="titulo-pequeno">REGISTROS</p>
+            <h2>Movimentações do estoque</h2>
+            <p class="ajuda">Busque pelo ID para ver uma movimentação nos campos e editar.</p>
+
+            <div class="tabela">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Produto</th>
+                            <th>Tipo</th>
+                            <th>Quantidade</th>
+                            <th>Responsável</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista"></tbody>
+                </table>
+            </div>
+
+            <p id="vazio">Nenhuma movimentação nos campos.</p>
+        </section>
+    </main>
+
+</body>
+</html>
