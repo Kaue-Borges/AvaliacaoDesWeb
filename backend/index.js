@@ -1,11 +1,16 @@
 import express from "express";
 import cors from "cors";
 import db from './Repository/index.js'
+import { fileURLToPath } from 'url';
 
 const app = express();
 
 app.use(express.json())
 app.use(cors())
+const frontendPath = fileURLToPath(new URL('../frontend', import.meta.url));
+app.use(express.static(frontendPath));
+
+
 
 function calcularSaldos(movimentacoes) {
     const saldos = []

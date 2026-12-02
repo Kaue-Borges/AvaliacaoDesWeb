@@ -70,7 +70,9 @@ async function listar() {
             }
 
             const colunaQuantidade = document.createElement("td")
-            colunaQuantidade.textContent = item.quantidade
+            colunaQuantidade.textContent = item.tipo === "S"
+                ? -item.quantidade
+                : item.quantidade
 
             const colunaResponsavel = document.createElement("td")
             colunaResponsavel.textContent = item.responsavel
