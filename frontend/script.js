@@ -47,6 +47,8 @@ async function listar() {
             return
         }
 
+        await listarSaldos()
+
         const lista = document.getElementById("lista")
         lista.innerHTML = ""
 
@@ -186,6 +188,34 @@ function limpar() {
     document.getElementById("responsavel").value = ""
 
     mostrarMensagem("")
+}
+
+async function listarSaldos() {
+    const resposta = await fetch(url + "/saldos")
+
+    if(!resposta.ok){
+        throw new Error("Nao consegui carregar os saldos")
+    }
+
+    const dados = await resposta.json()
+    const lista = document.getElementById("saldos")
+    lista.innerHTML = ""
+
+    for(const item of dados){
+        const linha = document.createElement("tr")
+        const produto = document.createElement("td")
+        const quantidade = document.createElement("td")
+
+        produto.textContent = item.produto
+        quantidade.textContent = item.quantidade
+
+        linha.appendChild(produto)
+        linha.appendChild(quantidade)
+        lista.appendChild(linha)
+    }
+
+    document.getElementById("saldo-vazio").textContent =
+        dados.length === 0 ? "Nenhum produto cadastrado." : ""
 }
 
 listar()
